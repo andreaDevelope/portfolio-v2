@@ -6,31 +6,25 @@ import { Button } from "./ui/button";
 const projects = [
   {
     title: "Archivia",
-    description:
-      "A modern full-stack web platform designed for managing and archiving digital projects. Built with Angular, Spring Boot, PostgreSQL and Docker. Focused on design, animation, and usability.",
-    image:
-      "https://images.unsplash.com/photo-1760548425425-e42e77fa38f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWIlMjBhcHBsaWNhdGlvbiUyMGludGVyZmFjZXxlbnwxfHx8fDE3NjIwMTM5OTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-    tech: ["Angular", "Spring Boot", "PostgreSQL", "Docker", "TypeScript"],
+    description: "University marketplace and study platform connecting students, libraries, and universities.",
+    image: "../../public/images/projects/project1.png",
+    tech: ["Angular", "Spring Boot", "PostgreSQL", "Docker", "Material UI", "Chart.js"],
     color: "#00ff41",
     private: true,
   },
   {
-    title: "SapientPlus",
-    description:
-      "Enterprise task management application with real-time collaboration features. Built with Angular, Spring Boot, WebSockets for live updates, and Redis for caching.",
-    image:
-      "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBkZXNpZ258ZW58MXx8fHwxNzYxOTkwMzEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-    tech: ["Angular", "Spring Boot", "WebSocket", "Redis", "JWT"],
+    title: "The Lost Bug Hunt",
+    description: "Interactive pirate-themed Angular game mixing quizzes, logic, and treasure hunting.",
+    image: "../../public/images/projects/c.b.p.img.png",
+    tech: ["Angular", "SCSS", "Bootstrap", "JSON Server"],
     color: "#00ffff",
     repoUrl: "https://github.com/andreaDevelope/Capstom-Epicode-FullStack.git",
   },
   {
     title: "Java & LeetCode Exercises",
-    description:
-      "Real-time analytics dashboard for business intelligence. Features interactive charts, data visualization, export functionality, and customizable widgets powered by Spring Boot REST APIs.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjBhbmFseXRpY3MlMjBzY3JlZW58ZW58MXx8fHwxNzYxOTMyMjQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-    tech: ["Angular", "Spring Boot", "MongoDB", "RabbitMQ", "Chart.js"],
+    description: "Collection of Java-based algorithm and data structure solutions",
+    image: "../../public/images/projects/let-code.png",
+    tech: ["Java", "JUnit", "Data Structures", "Algorithms", "OOP"],
     color: "#b026ff",
     repoUrl: "https://github.com/andreaDevelope/leetcode-problems-10-2025.git",
   },

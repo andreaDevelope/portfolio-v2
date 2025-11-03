@@ -76,7 +76,7 @@ export function About({ onViewMore }: { onViewMore?: () => void }) {
                 }}
               >
                 <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1724654814378-108c93f5fa54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXZlbG9wZXIlMjBwcm9maWxlJTIwcG9ydHJhaXR8ZW58MXx8fHwxNzYyMDE3NTkwfDA&ixlib=rb-4.1.0&q=80&w=1080"
+                  src="../../public/images/projects/foto-portfolio.png"
                   alt="Andrea Ceccarelli"
                   className="w-full h-auto aspect-square object-cover"
                 />
