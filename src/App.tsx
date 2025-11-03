@@ -88,7 +88,7 @@ export default function App() {
         <main className="relative z-10">
           <Hero onViewProjects={() => setCurrentPage('projects')} />
           <Skills onViewMore={() => setCurrentPage('skills')} />
-          <Projects />
+          <Projects onViewProjects={() => setCurrentPage('projects')} />
           <About onViewMore={() => setCurrentPage('about')} />
         </main>
         <Footer onNavigate={setCurrentPage} />

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
-import { ExternalLink, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { Button } from "./ui/button";
 
 const projects = [
   {
@@ -35,7 +36,7 @@ const projects = [
   },
 ];
 
-export function Projects() {
+export function Projects({ onViewProjects }: { onViewProjects?: () => void }) {
   return (
     <section className="py-24 px-6 relative">
       <div className="max-w-7xl mx-auto">
@@ -210,18 +211,23 @@ export function Projects() {
           transition={{ duration: 0.6, delay: 0.4 }}
           className="text-center mt-12"
         >
-          <button
-            className="px-8 py-3 rounded-lg border"
+          <Button
+            size="lg"
+            className="relative overflow-hidden group"
             style={{
-              background: "transparent",
-              borderColor: "#00ff41",
-              color: "#00ff41",
+              background: "#00ff41",
+              color: "#0a0e27",
+              border: "none",
               fontSize: "1rem",
               fontWeight: 600,
+              padding: "1.25rem 2.5rem",
+              boxShadow: "0 0 20px rgba(0,255,65,0.4)",
             }}
+            onClick={onViewProjects}
           >
-            View All Projects
-          </button>
+            <span className="relative z-10">View All Projects</span>
+            <motion.div className="absolute inset-0 bg-[#00ffff]" initial={{ x: "-100%" }} whileHover={{ x: 0 }} transition={{ duration: 0.3 }} />
+          </Button>
         </motion.div>
       </div>
     </section>
