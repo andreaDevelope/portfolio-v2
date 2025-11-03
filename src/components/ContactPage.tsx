@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowLeft, Send, Mail, Phone, MapPin, Github, Linkedin, Twitter, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Send, Mail, Phone, MapPin, Github, Linkedin, CheckCircle2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { toast } from "sonner";
+import emailjs from "@emailjs/browser";
 
 interface FormData {
   name: string;
@@ -13,19 +14,21 @@ interface FormData {
   message: string;
 }
 
+const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "andrea.ceccarelli@example.com",
-    href: "mailto:andrea.ceccarelli@example.com",
+    value: "cecca.develop@outlook.it",
+    href: null,
     color: "#00ff41",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+39 123 456 7890",
-    href: "tel:+39123456789",
+    value: "+39 3518714382",
+    href: "https://wa.me/393518714382",
     color: "#00ffff",
   },
   {
@@ -41,20 +44,14 @@ const socialLinks = [
   {
     name: "GitHub",
     icon: Github,
-    url: "https://github.com/andreaceccarelli",
+    url: "https://github.com/andreaDevelope?tab=repositories",
     color: "#00ff41",
   },
   {
     name: "LinkedIn",
     icon: Linkedin,
-    url: "https://linkedin.com/in/andreaceccarelli",
+    url: "https:linkedin.com/in/andrea-ceccarelli92",
     color: "#00ffff",
-  },
-  {
-    name: "Twitter",
-    icon: Twitter,
-    url: "https://twitter.com/andreaceccarelli",
-    color: "#b026ff",
   },
 ];
 
@@ -82,7 +79,6 @@ export function ContactPage({ onBackToHome }: { onBackToHome: () => void }) {
       return;
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       toast.error("Please enter a valid email address");
@@ -91,18 +87,30 @@ export function ContactPage({ onBackToHome }: { onBackToHome: () => void }) {
 
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      const result = await emailjs.send(
+        "service_r6rdjih",
+        "template_zexgadr",
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        PUBLIC_KEY
+      );
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    toast.success("Message sent successfully!");
+      console.log("Email sent:", result.text);
+      toast.success("Message sent successfully!");
+      setIsSubmitted(true);
 
-    // Reset form after 3 seconds
-    setTimeout(() => {
       setFormData({ name: "", email: "", subject: "", message: "" });
-      setIsSubmitted(false);
-    }, 3000);
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -168,21 +176,26 @@ export function ContactPage({ onBackToHome }: { onBackToHome: () => void }) {
               <div className="space-y-6 mb-12">
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon;
+                  const hasLink = !!info.href; // true se href è valorizzato
+
+                  // Se ha un link, renderizza motion.a — altrimenti motion.div
+                  const MotionTag: any = hasLink ? motion.a : motion.div;
+
                   return (
-                    <motion.a
+                    <MotionTag
                       key={index}
-                      href={info.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={hasLink ? info.href : undefined}
+                      target={hasLink ? "_blank" : undefined}
+                      rel={hasLink ? "noopener noreferrer" : undefined}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                      className="flex items-center gap-4 p-4 rounded-xl border group cursor-pointer"
+                      className={`flex items-center gap-4 p-4 rounded-xl border group ${hasLink ? "cursor-pointer hover:scale-[1.02]" : "cursor-default"}`}
                       style={{
                         background: "rgba(26, 31, 58, 0.5)",
                         borderColor: `${info.color}30`,
                       }}
-                      whileHover={{ scale: 1.02, borderColor: info.color }}
+                      whileHover={hasLink ? { borderColor: info.color } : {}}
                     >
                       <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ background: `${info.color}20` }}>
                         <Icon size={24} style={{ color: info.color }} />
@@ -196,7 +209,7 @@ export function ContactPage({ onBackToHome }: { onBackToHome: () => void }) {
                           {info.value}
                         </div>
                       </div>
-                    </motion.a>
+                    </MotionTag>
                   );
                 })}
               </div>

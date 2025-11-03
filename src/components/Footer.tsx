@@ -1,30 +1,18 @@
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail, Twitter, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Heart } from "lucide-react";
 
 const socialLinks = [
   {
     name: "GitHub",
     icon: Github,
-    url: "https://github.com",
+    url: "https://github.com/andreaDevelope?tab=repositories",
     color: "#00ff41",
   },
   {
     name: "LinkedIn",
     icon: Linkedin,
-    url: "https://linkedin.com",
+    url: "https:linkedin.com/in/andrea-ceccarelli92",
     color: "#00ffff",
-  },
-  {
-    name: "Twitter",
-    icon: Twitter,
-    url: "https://twitter.com",
-    color: "#b026ff",
-  },
-  {
-    name: "Email",
-    icon: Mail,
-    url: "mailto:andrea@example.com",
-    color: "#00ff41",
   },
 ];
 

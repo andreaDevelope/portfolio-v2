@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
+import { Link } from "react-router-dom";
 
 export function Hero({ onViewProjects }: { onViewProjects?: () => void }) {
   return (
@@ -112,28 +113,26 @@ export function Hero({ onViewProjects }: { onViewProjects?: () => void }) {
             <motion.div className="absolute inset-0 bg-[#00ffff]" initial={{ x: "-100%" }} whileHover={{ x: 0 }} transition={{ duration: 0.3 }} />
           </Button>
 
-          <Button
-            size="lg"
-            variant="outline"
-            className="relative"
-            style={{
-              background: "transparent",
-              borderColor: "#00ffff",
-              color: "#00ffff",
-              fontSize: "1rem",
-              fontWeight: 600,
-              padding: "1.25rem 2.5rem",
-              boxShadow: "0 0 20px rgba(0,255,255,0.2)",
-            }}
-            onClick={() =>
-              window.open(
-                "mailto:cecca.develop@gmail.com?subject=Let's%20Get%20in%20Touch&body=Hi%20Andrea%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20contact%20you%20about...",
-                "_blank"
-              )
-            }
-          >
-            Contact Me
-          </Button>
+          <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
+            <Link to="/contact">
+              <Button
+                size="lg"
+                variant="outline"
+                className="relative"
+                style={{
+                  background: "transparent",
+                  borderColor: "#00ffff",
+                  color: "#00ffff",
+                  fontSize: "1rem",
+                  fontWeight: 600,
+                  padding: "1.25rem 2.5rem",
+                  boxShadow: "0 0 20px rgba(0,255,255,0.2)",
+                }}
+              >
+                Contact Me
+              </Button>
+            </Link>
+          </motion.div>
         </motion.div>
 
         {/* Scroll indicator */}
